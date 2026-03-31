@@ -1,0 +1,208 @@
+/* 기본 스타일 초기화 및 폰트 설정 (더 깔끔한 Pretendard 폰트) */
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Pretendard', sans-serif;
+}
+
+body {
+    /* 모던하고 부드러운 그레이톤 밝은 배경 */
+    background-color: #f3f4f6;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 채팅 컨테이너 */
+.chat-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    height: 80vh;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); /* 고급스럽고 은은한 그림자 */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 헤더 영역 */
+.chat-header {
+    background-color: #ffffff;
+    color: #111827;
+    padding: 24px 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.header-icon {
+    font-size: 26px;
+    background-color: #ecfdf5; /* 포인트 색상(초록)과 어울리는 아주 연한 초록색 배경 */
+    width: 46px;
+    height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+}
+
+.header-text h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 2px;
+}
+
+.header-text p {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-weight: 400;
+}
+
+/* 채팅 내용 영역 */
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background-color: #f9fafb; /* 메인 배경보다 살짝 밝은 그레이 */
+}
+
+/* 스크롤바 디자인 */
+.chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background-color: #e5e7eb;
+    border-radius: 3px;
+}
+
+/* 메시지 공통 스타일 */
+.message {
+    max-width: 78%;
+    padding: 14px 18px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    word-break: break-word;
+    animation: fadeIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 챗봇 메시지 */
+.bot-message {
+    align-self: flex-start;
+    background-color: #ffffff;
+    color: #374151;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    border: 1px solid #f3f4f6;
+}
+
+/* 사용자 메시지 */
+.user-message {
+    align-self: flex-end;
+    background-color: #10b981; /* 모던한 에메랄드 초록색 (포인트) */
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+/* 로딩 애니메이션 */
+.typing-indicator {
+    display: flex;
+    gap: 6px;
+    padding: 16px 20px;
+    background-color: #ffffff;
+    align-self: flex-start;
+    border-radius: 20px;
+    border-bottom-left-radius: 4px;
+    border: 1px solid #f3f4f6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #d1d5db;
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); background-color: #10b981; } /* 로딩 애니메이션에도 초록색 포인트 */
+}
+
+/* 입력 영역 */
+.input-area {
+    padding: 16px 20px;
+    background-color: #ffffff;
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background-color: #f9fafb;
+}
+
+.input-area input:focus {
+    border-color: #10b981; /* 입력 포커스 시 초록색 윤곽선 */
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); /* 초록색 글로우 효과 */
+}
+
+.input-area button {
+    background-color: #10b981; /* 전송 버튼 초록색 */
+    color: white;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.input-area button:hover {
+    background-color: #059669; /* 마우스 오버 시 살짝 진한 초록색 */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.input-area button:active {
+    transform: translateY(0);
+}
+
+.input-area button:disabled {
+    background-color: #d1d5db;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
